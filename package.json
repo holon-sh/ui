@@ -1,0 +1,106 @@
+{
+  "name": "@holon-sh/ui",
+  "version": "0.1.0",
+  "description": "Holon's design system: React and HTML components, design tokens and fonts.",
+  "homepage": "https://holonlabs.ai/style/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/holon-sh/ui.git"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./panels": {
+      "types": "./dist/panels.d.ts",
+      "default": "./dist/panels.js"
+    },
+    "./html": {
+      "types": "./dist/html.d.ts",
+      "default": "./dist/html.js"
+    },
+    "./bar": {
+      "types": "./dist/bar.d.ts",
+      "default": "./dist/bar.js"
+    },
+    "./code": {
+      "types": "./dist/code.d.ts",
+      "default": "./dist/code.js"
+    },
+    "./search": {
+      "types": "./dist/search.d.ts",
+      "default": "./dist/search.js"
+    },
+    "./springs": {
+      "types": "./dist/springs.d.ts",
+      "default": "./dist/springs.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "default": "./dist/tabs.js"
+    },
+    "./styles.css": "./assets/styles.css",
+    "./runtime.js": "./assets/runtime.js",
+    "./fonts/*": "./assets/fonts/*"
+  },
+  "files": [
+    "assets",
+    "dist"
+  ],
+  "peerDependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "@ui-sdk/core": {
+      "optional": true
+    },
+    "@ui-sdk/react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "prepack": "rm -rf dist && tsc -p tsconfig.build.json",
+    "build": "vite build",
+    "check": "tsc",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "pnpm run prepack && node --test tests/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "engines": {
+    "node": ">=22.20"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "highlight.js": "11.13.0",
+    "holon-sh": "0.0.1-dev.163",
+    "prettier": "3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

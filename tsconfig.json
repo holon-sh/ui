@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["vite/client"],
+    "paths": {
+      "@holon-sh/ui": ["./src/index.ts"],
+      "@holon-sh/ui/styles.css": ["./assets/styles.css"],
+      "@holon-sh/ui/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "brand", "tests", "*.ts"]
+}

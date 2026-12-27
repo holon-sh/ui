@@ -1,0 +1,2476 @@
+@layer ui-sdk;
+
+/* Fonts */
+
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("./fonts/libre-caslon-text.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Caslon Text";
+  src: url("./fonts/libre-caslon-text-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("./fonts/roboto-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("./fonts/roboto-mono-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Tokens. The palette is the brand's; everything else names a role, with a
+   light and a dark value. Styles use the roles. */
+
+:root {
+  color-scheme: light dark;
+
+  --holon-black: #0f0f0f;
+  --holon-dark-grey: #51504e;
+  --holon-grey: #b5b5b5;
+  --holon-mid-grey: #c9c9c9;
+  --holon-light-grey: #e4e4e4;
+  --holon-off-white: #f3f3f1;
+  --holon-blue: #014aff;
+
+  /* Grounds, from the page up. All are opaque, so they can cover what's
+     under them. */
+  --paper: light-dark(var(--holon-light-grey), var(--holon-black));
+  --surface: light-dark(#dddddd, #1f1f1e);
+  --raised: light-dark(var(--holon-off-white), #2a2a29);
+  --field: light-dark(#efefee, #191919);
+  --code-surface: light-dark(var(--holon-off-white), #1a1a1a);
+
+  /* Text. --faint is too light to read; it's for decoration. */
+  --ink: light-dark(var(--holon-dark-grey), var(--holon-light-grey));
+  --prose: light-dark(var(--holon-dark-grey), var(--holon-mid-grey));
+  --muted: light-dark(#62615f, #9b9a96);
+  --faint: light-dark(rgb(0 0 0 / 30%), rgb(255 255 255 / 30%));
+  --on-ink: light-dark(var(--holon-off-white), var(--holon-black));
+
+  /* Controls: a grey fill, and a track with a knob that slides in it. The
+     sheer ones show on any ground. */
+  --fill: light-dark(var(--holon-mid-grey), var(--holon-dark-grey));
+  --track: light-dark(rgb(0 0 0 / 9%), rgb(255 255 255 / 9%));
+  --knob: light-dark(var(--holon-off-white), var(--holon-dark-grey));
+  --well: light-dark(rgb(0 0 0 / 4%), rgb(217 217 217 / 8%));
+  --hover: light-dark(rgb(81 80 78 / 10%), rgb(228 228 228 / 10%));
+  --line: light-dark(rgb(81 80 78 / 22%), rgb(228 228 228 / 18%));
+  --line-soft: light-dark(rgb(81 80 78 / 12%), rgb(228 228 228 / 10%));
+
+  /* Where the reader is: focus, selection and progress */
+  --accent: light-dark(var(--holon-blue), #7d9fff);
+
+  --ready: light-dark(#1c633b, #86d3a3);
+  --attention: light-dark(#7d4600, #e9b872);
+  --error: light-dark(#a81f18, #ff9d94);
+
+  --syntax-comment: light-dark(#6e706c, #adb3a5);
+  --syntax-keyword: light-dark(#8959a8, #c5a6d8);
+  --syntax-string: light-dark(#607800, #b8d398);
+  --syntax-name: light-dark(#4271ae, #a8cadc);
+  --syntax-value: light-dark(#aa5900, #dfb688);
+
+  /* Type: Caslon is the voice, Roboto Mono is everything else */
+  --font-heading: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-ui: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: var(--font-ui);
+  --type-display: 400 clamp(2.25rem, 5vw, 4.5rem) / 1.15 var(--font-heading);
+  --type-title: 400 clamp(1.625rem, 2.6vw, 2.25rem) / 1.2 var(--font-heading);
+  --type-heading: 400 1.25rem / 1.3 var(--font-heading);
+  --type-reading: 400 1.1875rem / 1.5 var(--font-heading);
+  --type-body: 400 1rem / 1.5 var(--font-ui);
+  --type-control: 500 0.875rem / 1.4 var(--font-ui);
+  --type-detail: 400 0.8125rem / 1.5 var(--font-ui);
+  --type-small: 400 0.75rem / 1.5 var(--font-ui);
+
+  --radius-control: 20px;
+  --radius-field: 16px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+
+  /* A card sits in the page; a floating one sits over it */
+  --shadow-soft: 0 4px 8.9px rgb(0 0 0 / 5%);
+  --shadow-inset: inset 0 4px 4px rgb(0 0 0 / 5%);
+  --shadow-card: var(--shadow-soft), var(--shadow-inset);
+  --shadow-knob: 0 2px 6px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 35%));
+  /* A held knob: a clear lens, lit from above and shaded where it curves away */
+  --knob-held: rgb(243 243 241 / 25%);
+  --shadow-knob-held:
+    0 2px 8px rgb(0 0 0 / 20%), inset 0 0.5px 1px rgb(255 255 255 / 75%),
+    inset 0 0 1px 0.5px rgb(255 255 255 / 45%),
+    inset 1px 3px 8px rgb(0 0 0 / 9%),
+    inset -1px -3px 8px rgb(255 255 255 / 16%);
+  --shadow-floating:
+    0 0 0 1px var(--line-soft),
+    0 10px 24px light-dark(rgb(0 0 0 / 7%), rgb(0 0 0 / 30%)),
+    0 24px 64px light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 45%));
+
+  /* Glass, like a soft bubble: a sheer white fill brighter at the top, and
+     an edge that glows inward with no hard line. One for controls, and a
+     deeper one for cards. */
+  --glass: radial-gradient(
+    120% 90% at 50% 0%,
+    rgb(255 255 255 / 16%),
+    rgb(255 255 255 / 6%) 60%,
+    rgb(255 255 255 / 3%)
+  );
+  --glass-shadow:
+    inset 0 0 6px light-dark(rgb(255 255 255 / 45%), rgb(255 255 255 / 25%)),
+    inset 0 1px 1.5px light-dark(rgb(255 255 255 / 40%), rgb(255 255 255 / 30%)),
+    inset 0 -1px 3px rgb(255 255 255 / 12%), var(--shadow-soft);
+  --glass-blur: blur(12.5px) saturate(1.4);
+  --glass-card: radial-gradient(
+    140% 110% at 50% 0%,
+    light-dark(rgb(255 255 255 / 34%), rgb(255 255 255 / 14%)),
+    light-dark(rgb(255 255 255 / 12%), rgb(255 255 255 / 5%)) 55%,
+    light-dark(rgb(255 255 255 / 6%), rgb(255 255 255 / 2%))
+  );
+  --glass-card-shadow:
+    inset 0 0 14px light-dark(rgb(255 255 255 / 55%), rgb(255 255 255 / 18%)),
+    inset 0 1px 2px light-dark(rgb(255 255 255 / 70%), rgb(255 255 255 / 30%)),
+    inset 0 -2px 6px light-dark(rgb(255 255 255 / 18%), rgb(255 255 255 / 6%)),
+    0 10px 24px light-dark(rgb(0 0 0 / 7%), rgb(0 0 0 / 20%));
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-enter: 220ms;
+
+  /* Damped springs, let go at 0 and followed until they rest: a quick one, one
+     that starts fast and eases in, and one that is cut off as it first gets
+     there, still moving. Their damping ratios are 0.9, 1.3 and 0.7. */
+  --ease-spring: linear(
+    0,
+    0.05,
+    0.162,
+    0.297,
+    0.432,
+    0.555,
+    0.661,
+    0.747,
+    0.816,
+    0.87,
+    0.91,
+    0.939,
+    0.96,
+    0.975,
+    0.985,
+    0.992,
+    0.996,
+    0.999,
+    1,
+    1.001,
+    1
+  );
+  --ease-spring-firm: linear(
+    0,
+    0.083,
+    0.231,
+    0.377,
+    0.502,
+    0.605,
+    0.687,
+    0.752,
+    0.804,
+    0.845,
+    0.877,
+    0.903,
+    0.923,
+    0.939,
+    0.952,
+    0.962,
+    0.97,
+    0.976,
+    0.981,
+    0.985,
+    0.988,
+    0.991,
+    0.993,
+    0.994,
+    0.995,
+    0.996,
+    0.997,
+    0.998,
+    0.998,
+    0.999,
+    1
+  );
+  --ease-spring-loose: linear(
+    0,
+    0.033,
+    0.115,
+    0.226,
+    0.349,
+    0.474,
+    0.591,
+    0.696,
+    0.787,
+    0.862,
+    0.921,
+    0.967,
+    1
+  );
+  --duration-switch: 450ms;
+  --duration-switch-lift: 150ms;
+  --duration-segment: 200ms;
+  --duration-segment-lift: 250ms;
+  --duration-menu: 300ms;
+
+  /* The page is paper with ink on it */
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:root[data-color-scheme="light"] {
+  color-scheme: light;
+}
+:root[data-color-scheme="dark"] {
+  color-scheme: dark;
+}
+
+/* Base */
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 0.5px;
+  text-underline-offset: 3px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  accent-color: var(--ink);
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.holon-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.holon-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+.holon-mark {
+  display: block;
+  width: auto;
+  height: 1em;
+  fill: currentColor;
+}
+
+/* Brand: the wordmark, the bar and the appearance switch */
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  font: 400 2.75rem/1 var(--font-heading);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.wordmark > .holon-mark {
+  height: 0.75em;
+}
+.holon-wordmark-small {
+  font-size: 1.75rem;
+}
+.holon-wordmark-compact {
+  font-size: 1.375rem;
+}
+@media (max-width: 700px) {
+  .wordmark:not(.holon-wordmark-small, .holon-wordmark-compact) {
+    font-size: 2.125rem;
+  }
+}
+
+.holon-bar {
+  position: relative;
+  /* So the panel can come out from behind the bar */
+  isolation: isolate;
+  width: min(350px, 100%);
+}
+/* The panel stays open under the pointer, so the gap above it is hoverable too */
+.holon-bar::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 10px;
+}
+.holon-bar-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding: 0 20px 0 29px;
+  border-radius: 50px;
+  background: var(--fill);
+  transition: background-color 300ms ease;
+}
+.holon-bar .wordmark {
+  padding: 4px 0;
+  color: var(--holon-off-white);
+}
+.holon-bar .holon-mark {
+  height: 20px;
+}
+.holon-bar-toggle {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--holon-grey);
+  color: var(--holon-off-white);
+  cursor: pointer;
+}
+.holon-bar-toggle .holon-icon {
+  width: 22px;
+  height: 22px;
+  transition: rotate 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.holon-bar-toggle[aria-expanded="true"] .holon-icon {
+  rotate: 45deg;
+}
+.holon-bar-panel {
+  position: absolute;
+  z-index: -1;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 30px;
+  padding: 20px;
+  background: var(--fill);
+}
+/* Links share a row as long as each keeps 96px, and grow to 140px, so a
+   squeezed bar narrows them rather than wrapping them */
+.holon-bar-link {
+  display: grid;
+  flex: 1 1 96px;
+  place-items: center;
+  min-width: 0;
+  max-width: 140px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--holon-grey);
+  color: light-dark(var(--holon-off-white), #1e1e1e);
+  font: 500 1rem/1 var(--font-ui);
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease;
+}
+.holon-bar-link:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  color: light-dark(#1e1e1e, var(--holon-off-white));
+}
+@media (max-width: 420px) {
+  .holon-bar-pill {
+    padding-left: 20px;
+  }
+  .holon-bar-panel {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+}
+/* Only the narrowest phones need smaller labels to fit */
+@media (max-width: 359px) {
+  .holon-bar-link {
+    font-size: 0.875rem;
+  }
+}
+
+/* A knob in a track, light above and dark below. Held, the knob
+   grows and clears to glass. */
+.holon-appearance {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50px;
+  background: var(--holon-grey);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-switch) var(--ease-spring-firm);
+}
+.holon-appearance::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 16px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--holon-off-white);
+  transition:
+    translate var(--duration-switch) var(--ease-spring-firm),
+    scale var(--duration-switch-lift) var(--ease-spring),
+    background-color var(--duration-switch-lift) var(--ease-spring),
+    box-shadow var(--duration-switch-lift) var(--ease-spring);
+}
+.holon-appearance::after {
+  content: "";
+  position: absolute;
+  inset: -4px -12px;
+}
+.holon-appearance[aria-checked="true"] {
+  background: var(--holon-dark-grey);
+}
+.holon-appearance[aria-checked="true"]::before {
+  translate: 0 19px;
+}
+.holon-appearance:active::before,
+[data-slot="switch"]:not([data-disabled], [data-readonly]):active
+  > [data-slot="switch-thumb"] {
+  scale: 1.4;
+  background: var(--knob-held);
+  box-shadow: var(--shadow-knob-held);
+}
+
+.holon-appearance-options {
+  display: inline-flex;
+  width: fit-content;
+  min-width: 0;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--track);
+  box-shadow: var(--shadow-inset);
+}
+.holon-appearance-options label {
+  position: relative;
+  cursor: pointer;
+}
+.holon-appearance-options input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.holon-appearance-options label span {
+  display: block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: var(--muted);
+  font: var(--type-detail);
+  font-weight: 500;
+}
+.holon-appearance-options label:hover span {
+  color: var(--ink);
+}
+.holon-appearance-options input:checked + span {
+  background: var(--knob);
+  color: var(--ink);
+  box-shadow: var(--shadow-knob);
+}
+.holon-appearance-options input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Page structure */
+
+.holon-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.holon-page-header.centered {
+  position: relative;
+  justify-content: center;
+  padding: clamp(24px, 4vh, 48px) 24px 16px;
+}
+.holon-page-header.centered .holon-appearance {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+}
+.holon-page-heading {
+  margin-bottom: 36px;
+}
+.holon-page-heading h1 {
+  margin: 0;
+  color: var(--ink);
+  font: var(--type-title);
+}
+.holon-page-heading p {
+  max-width: 64ch;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font: var(--type-detail);
+}
+/* Buttons. At rest a button is a flat pill; under the pointer it turns to
+   glass. */
+
+.holon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background-color: var(--ink);
+  color: var(--on-ink);
+  font: var(--type-control);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease;
+}
+.holon-button.secondary {
+  background-color: var(--fill);
+  color: var(--ink);
+}
+.holon-button.ghost {
+  background-color: transparent;
+  color: var(--ink);
+}
+.holon-button:is(:hover, :focus-visible):not(:disabled) {
+  background-color: color-mix(in srgb, var(--ink) 84%, var(--paper));
+  background-image: var(--glass);
+  box-shadow: var(--glass-shadow);
+  text-decoration: none;
+}
+.holon-button.secondary:is(:hover, :focus-visible):not(:disabled),
+.holon-button.ghost:is(:hover, :focus-visible):not(:disabled) {
+  background-color: var(--hover);
+  backdrop-filter: var(--glass-blur);
+}
+.holon-button.secondary[aria-pressed="true"] {
+  background-color: var(--ink);
+  color: var(--on-ink);
+}
+.holon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.holon-button-compact {
+  min-height: 32px;
+  padding: 5px 14px;
+  font-size: 0.8125rem;
+}
+.holon-icon-button {
+  flex: none;
+  width: 40px;
+  padding: 0;
+}
+.holon-icon-button.holon-button-compact {
+  width: 32px;
+}
+
+/* Forms */
+
+.holon-form-fields {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.holon-field {
+  display: block;
+  font: var(--type-detail);
+  font-weight: 500;
+}
+.holon-field .holon-input {
+  margin-top: 8px;
+}
+.holon-field-hint {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.holon-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-field);
+  background-color: var(--field);
+  box-shadow: var(--shadow-inset);
+  color: var(--ink);
+  font: var(--type-body);
+  transition: border-color var(--duration-fast) ease;
+}
+.holon-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.holon-input:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+.holon-input:focus-visible {
+  border-color: transparent;
+  outline-offset: -1px;
+}
+.holon-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.holon-input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+textarea.holon-input {
+  resize: vertical;
+}
+select.holon-input {
+  appearance: none;
+  padding-right: 38px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--muted) 50%);
+  background-position:
+    right 20px center,
+    right 15px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.holon-input-compact {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+}
+
+[data-slot="switch"] {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(var(--holon-grey), var(--holon-dark-grey));
+  box-shadow: var(--shadow-inset);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-switch) var(--ease-spring-firm);
+}
+[data-slot="switch"][data-checked] {
+  background: var(--ink);
+}
+[data-slot="switch"][data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+[data-slot="switch-thumb"] {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--holon-off-white);
+  transition:
+    translate var(--duration-switch) var(--ease-spring-firm),
+    scale var(--duration-switch-lift) var(--ease-spring),
+    background-color var(--duration-switch-lift) var(--ease-spring),
+    box-shadow var(--duration-switch-lift) var(--ease-spring);
+}
+[data-slot="switch-thumb"][data-checked] {
+  translate: 14px 0;
+  background: var(--on-ink);
+}
+
+.holon-spinner {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: holon-spin 800ms linear infinite;
+}
+@keyframes holon-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Cards */
+
+.holon-card {
+  min-width: 0;
+  border-radius: var(--radius-card);
+}
+.holon-card.surface {
+  padding: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.holon-card.outline {
+  padding: 28px;
+  border: 1px solid var(--line);
+}
+.holon-card.raised {
+  padding: 28px;
+  background: var(--glass-card), var(--surface);
+  box-shadow: var(--glass-card-shadow);
+}
+.holon-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+  transition: opacity 120ms ease;
+}
+.holon-card-grid[aria-busy="true"] {
+  opacity: 0.5;
+}
+.holon-card-grid:has(> .holon-choice) {
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.holon-choice {
+  min-width: 0;
+}
+.holon-choice-card {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: inherit;
+  font: var(--type-detail);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+.holon-choice-card:hover {
+  border-color: var(--muted);
+}
+.holon-choice-card[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--knob);
+  box-shadow:
+    inset 0 0 0 1px var(--ink),
+    var(--shadow-knob);
+}
+.holon-choice-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.holon-choice-card-heading strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.holon-choice-card-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--hover);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.holon-choice-card-icon > img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.holon-choice-card .holon-status {
+  flex: none;
+  font-size: 0.6875rem;
+}
+.holon-choice-card-meta,
+.holon-choice-card-description {
+  color: var(--muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.holon-choice-card[aria-pressed="true"]
+  :is(.holon-choice-card-meta, .holon-choice-card-description) {
+  color: inherit;
+}
+.holon-choice-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Content */
+
+.holon-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.holon-panel-heading {
+  min-width: 0;
+}
+.holon-panel-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font: var(--type-heading);
+}
+.holon-panel-heading p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font: var(--type-detail);
+}
+.holon-panel-actions,
+.holon-data-actions {
+  flex: none;
+}
+
+.holon-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font: var(--type-detail);
+  font-weight: 500;
+}
+.holon-status::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.holon-status.ready {
+  color: var(--ready);
+}
+.holon-status.attention {
+  color: var(--attention);
+}
+.holon-status.error {
+  color: var(--error);
+}
+
+.holon-notice {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
+  background: var(--well);
+  box-shadow: var(--shadow-inset);
+  font: var(--type-detail);
+  overflow-wrap: anywhere;
+}
+.holon-notice p {
+  margin: 0;
+}
+
+.holon-data-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.holon-data-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font: var(--type-detail);
+}
+.holon-data-row:last-child {
+  border-bottom: 0;
+}
+.holon-card > .holon-data-list:first-child > .holon-data-row:first-child {
+  padding-top: 0;
+}
+.holon-card > .holon-data-list:last-child > .holon-data-row:last-child {
+  padding-bottom: 0;
+}
+.holon-data-leading {
+  flex: none;
+  color: var(--muted);
+}
+.holon-data-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.holon-data-title {
+  font-weight: 500;
+}
+.holon-data-description {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.holon-data-meta {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.holon-metric-label,
+.holon-metric-detail {
+  color: var(--muted);
+  font: var(--type-small);
+}
+.holon-metric-value {
+  margin: 8px 0;
+  font: 400 2.25rem/1.15 var(--font-heading);
+}
+
+.holon-empty-state {
+  padding: 32px 24px;
+  text-align: center;
+}
+.holon-empty-state strong {
+  font: var(--type-heading);
+}
+.holon-empty-state p {
+  max-width: 40ch;
+  margin: 8px auto 20px;
+  color: var(--muted);
+  font: var(--type-detail);
+}
+
+.holon-disclosure > summary {
+  display: flex;
+  align-items: baseline;
+  padding-block: 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.holon-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+/* The bar's plus, which turns into a close */
+.holon-disclosure > summary::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 12px;
+  height: 12px;
+  margin-right: 12px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  transition: rotate 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.holon-disclosure[open] > summary::before {
+  rotate: 45deg;
+}
+.holon-disclosure-summary {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.holon-disclosure-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.holon-disclosure-meta {
+  flex: none;
+  color: var(--muted);
+  text-align: right;
+}
+.holon-disclosure[open] {
+  padding-bottom: 14px;
+}
+
+.holon-avatar {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.holon-avatar:not(img) {
+  background: radial-gradient(
+    circle at 32% 22%,
+    var(--holon-off-white),
+    var(--holon-grey) 45%,
+    var(--holon-dark-grey) 110%
+  );
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%);
+}
+/* An organization is a ring, like the logomark */
+.holon-avatar.organization:not(img) {
+  mask: radial-gradient(circle, transparent 28%, black 30%);
+}
+.holon-avatar-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.holon-avatar-button:hover,
+.holon-avatar-button[aria-expanded="true"] {
+  background: var(--hover);
+}
+.holon-profile-button {
+  gap: 10px;
+}
+.holon-button-compact.holon-profile-button {
+  min-height: 40px;
+  padding-inline: 8px 16px;
+}
+.holon-profile-label {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Settings */
+
+.holon-settings {
+  display: grid;
+  gap: 16px;
+}
+.holon-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.holon-setting-row h2 {
+  margin: 0;
+  font: var(--type-heading);
+}
+.holon-setting-row p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font: var(--type-detail);
+}
+/* Tabs, segmented controls and pages: a knob in a track */
+
+.client-tabs {
+  margin: 24px 0;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.client-tabs[data-resizing] {
+  overflow: clip;
+}
+.client-tabs.holon-page-tabs,
+.client-tabs .client-tabs {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.client-tab-panels > [role="tabpanel"] > :last-child,
+[data-slot="tabs-panel"] > :last-child {
+  margin-bottom: 0;
+}
+.client-tab-labels {
+  display: flex;
+  gap: inherit;
+}
+.client-tab-count {
+  color: var(--muted);
+}
+:is(.client-tabs, [data-slot="tabs"]) [role="tablist"] {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+  background: var(--track);
+  box-shadow: var(--shadow-inset);
+}
+:is(.client-tabs, [data-slot="tabs"]) [role="tab"] {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: var(--type-control);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+:is(.client-tabs, [data-slot="tabs"])
+  [role="tab"]:is(:hover, [aria-selected="true"]) {
+  color: var(--ink);
+}
+:is(.client-tabs, [data-slot="tabs"]) [role="tab"]:focus-visible {
+  outline-offset: -2px;
+}
+:is(.client-tabs, [data-slot="tabs"]) [role="tabpanel"] {
+  padding-top: 20px;
+}
+.client-tab-indicator,
+[data-slot="tabs-indicator"] {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--knob);
+  box-shadow: var(--shadow-knob);
+  pointer-events: none;
+  transition:
+    scale var(--duration-segment-lift) var(--ease-spring),
+    background-color var(--duration-segment-lift) var(--ease-spring),
+    box-shadow var(--duration-segment-lift) var(--ease-spring);
+}
+[data-slot="tabs-indicator"] {
+  top: var(--active-tab-top);
+  left: var(--active-tab-left);
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  transition:
+    scale var(--duration-segment-lift) var(--ease-spring),
+    background-color var(--duration-segment-lift) var(--ease-spring),
+    box-shadow var(--duration-segment-lift) var(--ease-spring),
+    top var(--duration-segment) var(--ease-spring),
+    left var(--duration-segment) var(--ease-spring),
+    width var(--duration-segment) var(--ease-spring),
+    height var(--duration-segment) var(--ease-spring);
+}
+[data-slot="tabs-indicator"][data-activation-direction="none"] {
+  transition-property: scale, background-color, box-shadow;
+}
+:is(.client-tabs, [data-slot="tabs"])
+  [role="tablist"]:active
+  > :is(.client-tab-indicator, [data-slot="tabs-indicator"]) {
+  scale: 1.1 1.15;
+  background: var(--knob-held);
+  box-shadow: var(--shadow-knob-held);
+}
+/* Tabs inside tabs are quieter */
+:is(.client-tabs, [data-slot="tabs"])
+  :is(.client-tabs, [data-slot="tabs"])
+  [role="tab"] {
+  padding: 4px 14px;
+  font-size: 0.8125rem;
+}
+
+[data-slot="segmented-control"] {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--track);
+  box-shadow: var(--shadow-inset);
+}
+[data-slot="segmented-control-item"] {
+  min-height: 28px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: var(--type-detail);
+  font-weight: 500;
+  cursor: pointer;
+}
+[data-slot="segmented-control-item"]:has(> .holon-icon) {
+  display: inline-grid;
+  place-items: center;
+  padding: 4px 8px;
+}
+[data-slot="segmented-control-item"] > .holon-icon {
+  width: 16px;
+  height: 16px;
+}
+[data-slot="segmented-control-item"]:is(:hover, [data-checked]) {
+  color: var(--ink);
+}
+[data-slot="segmented-control-item"]:focus-visible {
+  outline-offset: -2px;
+}
+[data-slot="segmented-control-indicator"] {
+  position: absolute;
+  z-index: -1;
+  top: var(--segmented-control-indicator-top);
+  left: var(--segmented-control-indicator-left);
+  width: var(--segmented-control-indicator-width);
+  height: var(--segmented-control-indicator-height);
+  border-radius: 999px;
+  background: var(--knob);
+  box-shadow: var(--shadow-knob);
+  transition:
+    scale var(--duration-segment-lift) var(--ease-spring),
+    background-color var(--duration-segment-lift) var(--ease-spring),
+    box-shadow var(--duration-segment-lift) var(--ease-spring),
+    top var(--duration-segment) var(--ease-spring),
+    left var(--duration-segment) var(--ease-spring),
+    width var(--duration-segment) var(--ease-spring),
+    height var(--duration-segment) var(--ease-spring);
+}
+[data-slot="segmented-control-indicator"][data-activation-direction="none"] {
+  transition-property: scale, background-color, box-shadow;
+}
+[data-slot="segmented-control"]:not([data-disabled], [data-readonly]):active
+  > [data-slot="segmented-control-indicator"] {
+  scale: 1.3 1.5;
+  background: var(--knob-held);
+  box-shadow: var(--shadow-knob-held);
+}
+
+[data-slot="pagination-list"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+:is(
+  [data-slot="pagination-link"],
+  [data-slot="pagination-previous"],
+  [data-slot="pagination-next"]
+) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: var(--type-detail);
+  cursor: pointer;
+}
+:is(
+  [data-slot="pagination-link"],
+  [data-slot="pagination-previous"],
+  [data-slot="pagination-next"]
+):hover {
+  background: var(--hover);
+}
+[data-slot="pagination-link"][data-current] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+:is(
+  [data-slot="pagination-previous"],
+  [data-slot="pagination-next"]
+)[data-disabled] {
+  background: none;
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Trees and waterfalls */
+
+[data-slot="tree"] {
+  margin: 0;
+  padding: 0;
+  font: var(--type-detail);
+}
+:is([data-slot="tree"], [data-slot="tree-group"]) {
+  display: grid;
+  gap: 1px;
+  list-style: none;
+}
+[data-slot="tree-group"] {
+  margin: 0 0 8px;
+  padding: 0;
+}
+[data-slot="tree-item"] {
+  outline: none;
+}
+[data-slot="tree-label"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  padding: 5px 12px;
+  padding-inline-start: calc(12px + (var(--tree-level, 1) - 1) * 14px);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+[data-slot="tree-label"]:is(:hover, [data-current]),
+[data-slot="tree-item"]:focus-visible > [data-slot="tree-label"] {
+  background: var(--hover);
+}
+[data-slot="tree-item"]:focus-visible > [data-slot="tree-label"] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+[data-slot="tree-label"][data-current] {
+  font-weight: 500;
+}
+:is([data-slot="tree-indicator"], [data-slot="waterfall-indicator"]) {
+  display: inline-block;
+  width: 12px;
+  color: var(--muted);
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+:is(
+  [data-slot="tree-indicator"],
+  [data-slot="waterfall-indicator"]
+)[data-expanded] {
+  rotate: 90deg;
+}
+
+[data-slot="waterfall"] {
+  display: grid;
+  row-gap: 6px;
+  font: var(--type-small);
+}
+:is([data-slot="waterfall-header-row"], [data-slot="waterfall-row"]) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: inherit;
+}
+[data-slot="waterfall-header-row"] {
+  color: var(--muted);
+}
+[data-slot="waterfall-row"] > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-slot="waterfall-row"]:focus-visible,
+[data-slot="waterfall-row"] > :focus-visible {
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+[data-slot="waterfall-row-header"] {
+  padding-inline-start: calc((var(--waterfall-level, 1) - 1) * 12px);
+  font-weight: inherit;
+  text-align: start;
+}
+[data-slot="waterfall-bar"] {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+}
+[data-slot="waterfall-bar"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--waterfall-start);
+  width: max(2px, var(--waterfall-size));
+  border-radius: 4px;
+  background: var(--ink);
+}
+[data-slot="waterfall-axis"] {
+  position: relative;
+  height: 1.5em;
+}
+[data-slot="waterfall-tick"] {
+  position: absolute;
+  inset-inline-start: var(--waterfall-tick);
+  translate: -50% 0;
+}
+[data-slot="waterfall-tick"]:first-child {
+  translate: 0;
+}
+[data-slot="waterfall-tick"]:last-child {
+  translate: -100% 0;
+}
+
+/* Menus */
+
+[data-slot="autocomplete-content"],
+[data-slot="menu-content"] {
+  min-width: 204px;
+  max-height: var(--available-height);
+  padding: 6px;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--raised);
+  box-shadow: var(--shadow-floating);
+  color: var(--ink);
+  font: var(--type-detail);
+}
+[data-slot="autocomplete-content"] {
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+[data-slot="autocomplete-content"][data-starting-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+:is(
+    [data-slot="autocomplete-content"],
+    [data-slot="menu-content"]
+  )[data-closed]:not([data-ending-style]) {
+  visibility: hidden;
+}
+
+/* Pouring: a menu, or the bar's panel, leaves its button as a drop and fills out
+   to the panel. The drop goes through four boxes along a cubic Bézier curve,
+   and --pour, moved by a spring, says how far along it is:
+
+              button    pinched   falling           panel
+     width    from      0.5 from  from + 0.3 panel  panel
+     height   from      from      0.3 of each       panel
+     inward   0         0.75 from 0                 0
+     down     0         0         0.5 panel         0
+     tilt     0         15deg     -3deg             0
+
+   "from" is the button's width. A percentage is the panel's width in what's used
+   across, and its height in what's used down. */
+@property --pour {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+[data-slot="menu-content"],
+.holon-bar-panel {
+  --from: var(--anchor-width);
+  /* The corner nearest the button: 0 is left and top, 1 is right and bottom */
+  --corner-x: 0;
+  --corner-y: 0;
+
+  /* How much each box counts */
+  --left: calc(1 - var(--pour));
+  --button: calc(var(--left) * var(--left) * var(--left));
+  --pinched: calc(3 * var(--left) * var(--left) * var(--pour));
+  --falling: calc(3 * var(--left) * var(--pour) * var(--pour));
+  --panel: calc(var(--pour) * var(--pour) * var(--pour));
+
+  --width: calc(
+    var(--from) * (var(--button) + 0.5 * var(--pinched) + var(--falling)) +
+      100% * (0.3 * var(--falling) + var(--panel))
+  );
+  --height: calc(
+    min(var(--from), 100%) *
+      (var(--button) + var(--pinched) + 0.3 * var(--falling)) + 100% *
+      (0.3 * var(--falling) + var(--panel))
+  );
+  --inward: min(0.75 * var(--from) * var(--pinched), 100% - var(--width));
+  --down: min(50% * var(--falling), 100% - var(--height));
+  --x: calc(
+    var(--corner-x) * (100% - var(--width)) + (1 - 2 * var(--corner-x)) *
+      var(--inward)
+  );
+  --y: calc(
+    var(--corner-y) * (100% - var(--height)) + (1 - 2 * var(--corner-y)) *
+      var(--down)
+  );
+  /* It's round until it lands, and then has the panel's corners and shadow */
+  --landed: max(0, 10 * var(--pour) - 9);
+  --room: calc(128px * var(--landed));
+
+  clip-path: inset(
+    calc(var(--y) - var(--room))
+      calc(100% - var(--x) - var(--width) - var(--room))
+      calc(100% - var(--y) - var(--height) - var(--room))
+      calc(var(--x) - var(--room)) round
+      calc(
+        200px * (1 - var(--landed)) + var(--radius-card) * var(--landed) +
+          var(--room)
+      )
+  );
+  opacity: min(5 * var(--pour), 1);
+  transform-origin: calc(var(--x) + var(--width) / 2)
+    calc(var(--y) + var(--height) / 2);
+  rotate: calc(
+    (2 * var(--corner-x) - 1) * (1 - 2 * var(--corner-y)) *
+      (15deg * var(--pinched) - 3deg * var(--falling))
+  );
+  transition: --pour var(--duration-menu) var(--ease-spring);
+}
+:is([data-slot="menu-content"], .holon-bar-panel) > * {
+  opacity: calc(var(--falling) / 2 + var(--panel));
+  filter: blur(calc(5px * (1 - var(--panel))));
+}
+[data-slot="menu-content"][data-align="center"] {
+  --corner-x: 0.5;
+}
+[data-slot="menu-content"][data-align="end"] {
+  --corner-x: 1;
+}
+[data-slot="menu-content"][data-side="top"] {
+  --corner-y: 1;
+}
+[data-slot="menu-content"]:is([data-starting-style], [data-ending-style]) {
+  --pour: 0;
+}
+[data-slot="menu-content"][data-ending-style] {
+  transition-timing-function: var(--ease-spring-loose);
+}
+[data-slot="menu-content"][data-ending-style] > * {
+  opacity: var(--panel);
+}
+/* The bar's panel starts behind the bar, at its button, and its contents grow
+   with the drop: all of it scales, and the clip is in its full size's terms */
+.holon-bar-panel {
+  --pour: 0;
+  --from: 50px;
+  --size: calc(
+    0.2 * var(--button) + 0.2 * var(--pinched) + 0.8 * var(--falling) +
+      var(--panel)
+  );
+  --side: calc(50% - var(--width) / 2 / var(--size));
+  clip-path: inset(
+    0 var(--side) calc(100% - var(--height) / var(--size)) var(--side) round
+      calc((200px - 180px * var(--landed)) / var(--size))
+  );
+  /* Fills a drop that's longer than its contents; the clip ends it */
+  box-shadow: 0 0 0 100vmax var(--fill);
+  scale: var(--size);
+  translate: calc(
+      50% - var(--width) / 2 - var(--inward) - 20px *
+        (var(--button) + var(--pinched))
+    )
+    calc(var(--down) - 60px * (var(--button) + 0.7 * var(--pinched)));
+  transform-origin: top;
+  opacity: 1;
+  visibility: hidden;
+  transition:
+    --pour 220ms var(--ease-spring-loose),
+    visibility 0s 220ms,
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.holon-bar:has(> * > [aria-expanded="true"]) > .holon-bar-panel {
+  --pour: 1;
+  visibility: visible;
+  transition:
+    --pour 220ms var(--ease-spring),
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+:is(
+  [data-slot="autocomplete-item"],
+  [data-slot="menu-item"],
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"]
+) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: default;
+  outline: none;
+}
+:is(
+  [data-slot="autocomplete-item"],
+  [data-slot="menu-item"],
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"]
+)[data-highlighted],
+[data-slot="menu-item"][aria-current] {
+  background: var(--hover);
+}
+[data-slot="menu-item"][aria-current],
+[data-slot="menu-radio-item"][data-checked] {
+  font-weight: 500;
+}
+[data-slot="menu-item"][data-destructive] {
+  color: var(--error);
+}
+:is(
+  [data-slot="menu-item"],
+  [data-slot="menu-checkbox-item"],
+  [data-slot="menu-radio-item"]
+)[data-disabled] {
+  color: var(--muted);
+  opacity: 0.6;
+}
+:is([data-slot="menu-item-icon"], [data-slot="menu-item-indicator"]) {
+  display: inline-flex;
+}
+:is([data-slot="menu-item-icon"], [data-slot="menu-item-indicator"]) svg {
+  width: 16px;
+  height: 16px;
+}
+[data-slot="menu-item-icon"] svg {
+  color: var(--muted);
+}
+[data-slot="menu-item-indicator"] {
+  margin-left: auto;
+}
+[data-slot="menu-group-label"] {
+  padding: 8px 12px 2px;
+  color: var(--muted);
+  font: var(--type-small);
+}
+[data-slot="menu-separator"] {
+  height: 1px;
+  margin: 6px 12px;
+  background: var(--line-soft);
+}
+
+/* Dialogs and sheets */
+
+.holon-dialog {
+  inset: 0;
+  width: min(580px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  padding: 32px;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--raised);
+  box-shadow: var(--shadow-floating);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+.holon-dialog::backdrop,
+.holon-sheet-layer::backdrop {
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  backdrop-filter: blur(8px);
+}
+.holon-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.holon-dialog-heading h2 {
+  margin: 0;
+  font: var(--type-title);
+  font-size: 1.75rem;
+}
+.holon-dialog-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font: var(--type-small);
+}
+.holon-dialog-body > :first-child {
+  margin-top: 0;
+}
+.holon-dialog-body > :last-child {
+  margin-bottom: 0;
+}
+.holon-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 28px;
+}
+.holon-dialog.large {
+  width: min(780px, calc(100vw - 32px));
+  height: min(880px, calc(100svh - 48px));
+}
+.holon-dialog.large[data-open] {
+  display: flex;
+  flex-direction: column;
+}
+.holon-dialog.large .holon-dialog-body,
+.holon-sheet > .holon-dialog-body {
+  flex: 1;
+  min-height: 0;
+  margin: -4px;
+  padding: 4px;
+  overflow: auto;
+}
+@media (max-width: 560px) {
+  .holon-dialog {
+    padding: 24px;
+  }
+  .holon-dialog-heading h2 {
+    font-size: 1.5rem;
+  }
+}
+
+.holon-sheet-layer {
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+}
+.holon-sheet-layer > [data-slot="resizable"] {
+  height: 100%;
+}
+.holon-dialog.holon-sheet {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 28px 36px;
+  overflow: hidden;
+  border-radius: var(--radius-panel) 0 0 var(--radius-panel);
+  animation: holon-sheet-in var(--duration-enter) var(--ease-out);
+}
+.holon-sheet-layer::backdrop {
+  animation: holon-sheet-fade var(--duration-enter) var(--ease-out);
+}
+@keyframes holon-sheet-in {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes holon-sheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+.holon-sheet-layer .holon-panel-divider::after {
+  left: calc(50% + 7px);
+}
+@media (max-width: 700px) {
+  .holon-sheet-gap,
+  .holon-sheet-layer .holon-panel-divider {
+    display: none;
+  }
+  .holon-dialog.holon-sheet {
+    padding: 20px 16px;
+    border-radius: 0;
+  }
+}
+
+.holon-panel-divider {
+  position: relative;
+  z-index: 1;
+  width: 1px;
+  cursor: col-resize;
+  outline: none;
+}
+.holon-panel-divider::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -6px;
+}
+.holon-panel-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 36px;
+  translate: -50% -50%;
+  border-radius: 4px;
+  background: var(--fill);
+}
+.holon-panel-divider:is(
+    [data-hovering],
+    [data-dragging],
+    :focus-visible
+  )::after {
+  background: var(--ink);
+}
+.holon-panel-divider:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Search */
+
+.search-trigger,
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted);
+}
+.search-trigger {
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 24px;
+  padding: 7px 14px;
+  background: var(--field);
+  box-shadow: var(--shadow-inset);
+  font: var(--type-detail);
+  text-align: left;
+  cursor: pointer;
+}
+.search-trigger:hover {
+  background: var(--hover);
+  color: var(--ink);
+  text-decoration: none;
+}
+.search-trigger svg {
+  stroke-width: 1.6;
+}
+.search-trigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-trigger kbd {
+  flex: none;
+  margin-left: auto;
+  font: var(--type-small);
+}
+.search-mobile {
+  display: none;
+}
+.search-field {
+  gap: 14px;
+  padding: 4px 22px;
+  background: var(--raised);
+  box-shadow: var(--shadow-floating);
+}
+.search-field svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 4px;
+  outline: none;
+  appearance: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.125rem;
+}
+.search-field input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.search-field button {
+  flex-shrink: 0;
+  padding: 10px 0 10px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--type-detail);
+  cursor: pointer;
+}
+.search-field button:hover {
+  color: var(--ink);
+}
+.search-field.search-field-compact {
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  box-shadow: var(--shadow-inset);
+}
+.search-field-compact:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.search-field-compact svg {
+  width: 16px;
+  height: 16px;
+}
+.search-field-compact input {
+  min-height: 34px;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+.search-field-compact kbd {
+  flex: none;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font: var(--type-small);
+  font-size: 0.6875rem;
+}
+.search-field-compact:focus-within kbd,
+.search-field-compact input:not(:placeholder-shown) ~ kbd {
+  display: none;
+}
+@media (hover: none) {
+  .search-field-compact kbd {
+    display: none;
+  }
+}
+.search-is-open {
+  overflow: hidden;
+}
+.search-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(660px, calc(100vw - 40px));
+  max-width: none;
+  max-height: calc(100dvh - 120px);
+  margin: min(15vh, 140px) auto auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.search-dialog::backdrop {
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  backdrop-filter: blur(8px);
+}
+.search-panel {
+  max-height: min(60dvh, 580px);
+  margin-top: 12px;
+  padding: 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-panel);
+  background: var(--raised);
+  box-shadow: var(--shadow-floating);
+}
+.search-status {
+  margin: 0;
+  padding: 8px 14px;
+  color: var(--muted);
+  font: var(--type-small);
+}
+.search-results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.search-results li {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.search-results li:hover,
+.search-results [aria-selected="true"] {
+  background: var(--hover);
+}
+.search-results strong {
+  font: var(--type-heading);
+  font-size: 1.125rem;
+}
+.search-group,
+.search-excerpt {
+  color: var(--muted);
+  font: var(--type-small);
+}
+.search-results mark {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: inherit;
+}
+::view-transition-group(holon-search) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(holon-search),
+::view-transition-new(holon-search) {
+  height: 100%;
+  animation-duration: 300ms;
+  mix-blend-mode: normal;
+}
+@media (max-width: 760px) {
+  .search-mobile {
+    display: flex;
+    width: auto;
+    margin: 0 0 0 auto;
+    padding: 8px;
+    background: transparent;
+    box-shadow: none;
+  }
+  .search-mobile span,
+  .search-mobile kbd {
+    display: none;
+  }
+  .search-dialog {
+    max-height: calc(100dvh - 104px);
+    margin-top: 88px;
+  }
+  .search-panel {
+    max-height: calc(100dvh - 180px);
+  }
+}
+
+/* Code */
+
+.holon-code-block {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius-card);
+  background: var(--code-surface);
+  box-shadow: var(--shadow-card);
+}
+.holon-code-block > pre {
+  margin: 0;
+  padding: 18px 52px 18px 22px;
+  overflow: auto;
+  border-radius: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.holon-code-block code {
+  font-family: var(--font-mono);
+}
+.holon-code-inline > pre {
+  padding-block: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.holon-code-inline > .copy-code {
+  top: 50%;
+  translate: 0 -50%;
+}
+.copy-code {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--code-surface);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.copy-code:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+.copy-code svg {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+.copy-code .copied-icon,
+.copy-code[data-copied] .copy-icon {
+  display: none;
+}
+.copy-code .copy-icon,
+.copy-code[data-copied] .copied-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* highlight.js's classes */
+.holon-code-block :is(.hljs-comment, .hljs-quote) {
+  color: var(--syntax-comment);
+  font-style: italic;
+}
+.holon-code-block :is(.hljs-keyword, .hljs-selector-tag, .hljs-meta) {
+  color: var(--syntax-keyword);
+}
+.holon-code-block :is(.hljs-string, .hljs-regexp, .hljs-addition) {
+  color: var(--syntax-string);
+}
+.holon-code-block
+  :is(.hljs-title, .hljs-attr, .hljs-attribute, .hljs-built_in, .hljs-type) {
+  color: var(--syntax-name);
+}
+.holon-code-block
+  :is(
+    .hljs-number,
+    .hljs-literal,
+    .hljs-symbol,
+    .hljs-variable,
+    .hljs-deletion
+  ) {
+  color: var(--syntax-value);
+}
+.holon-code-block .hljs-subst {
+  color: var(--ink);
+}
+
+/* Application shell */
+
+.holon-app-shell {
+  --header-height: 64px;
+  min-height: var(--app-height, 100svh);
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--type-detail);
+}
+.holon-app-shell h1 {
+  margin: 0 0 8px;
+  font: var(--type-title);
+  font-size: 1.75rem;
+}
+.holon-app-shell h2 {
+  font: var(--type-heading);
+}
+.holon-app-shell a {
+  text-decoration: none;
+}
+.holon-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  height: var(--header-height);
+  padding: 0 20px;
+  background: var(--paper);
+}
+.holon-app-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.holon-app-shell .holon-app-main {
+  display: block;
+  min-height: calc(var(--app-height, 100svh) - var(--header-height));
+  padding: 48px clamp(24px, 5vw, 80px) 72px;
+}
+.holon-app-main > * {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.holon-app-notice {
+  position: relative;
+  z-index: 4;
+  margin: 0 12px;
+  padding: 12px 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  font: var(--type-small);
+}
+.holon-app-shell .holon-app-main.with-sidebar {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  align-items: start;
+  padding: 0;
+}
+.holon-app-main.with-sidebar > .holon-app-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 1040px;
+  padding: 36px 40px 72px;
+}
+.holon-app-sidebar {
+  position: sticky;
+  top: var(--header-height);
+  width: 100%;
+  min-height: calc(var(--app-height, 100svh) - var(--header-height));
+  padding: 12px;
+}
+.holon-sidebar-navigation {
+  display: grid;
+  gap: 2px;
+}
+.holon-sidebar-navigation :is(a, button) {
+  display: block;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.holon-sidebar-navigation :is(a, button):hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.holon-sidebar-navigation [aria-current="page"] {
+  background: var(--fill);
+  color: var(--ink);
+  font-weight: 500;
+}
+.holon-resizable-shell .holon-app-sidebar {
+  height: calc(var(--app-height, 100svh) - var(--header-height));
+  min-height: 0;
+  padding: 0;
+  overflow: hidden auto;
+}
+.holon-app-main > .holon-panel-divider {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(var(--app-height, 100svh) - var(--header-height));
+}
+.holon-app-sidebar[data-collapsed] > .holon-sidebar-panel {
+  visibility: hidden;
+}
+.holon-sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 152px;
+  min-height: 100%;
+  padding: 12px;
+}
+.holon-sidebar-toggle {
+  flex: none;
+}
+.holon-resizable-shell .holon-sidebar-toggle[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+.holon-sidebar-popover {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(280px, calc(100vw - 16px));
+  max-height: var(--available-height);
+  padding: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--raised);
+  box-shadow: var(--shadow-floating);
+  color: var(--ink);
+  font: var(--type-detail);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+.holon-sidebar-popover[data-starting-style] {
+  opacity: 0;
+  translate: -6px 0;
+}
+.holon-sidebar-popover[data-closed] {
+  visibility: hidden;
+}
+
+.holon-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.holon-toolbar > .search-field {
+  flex: 999 1 240px;
+  min-width: min(240px, 100%);
+}
+.holon-toolbar-group {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.holon-toolbar-end {
+  margin-left: auto;
+}
+
+/* Smaller screens */
+
+@media (max-width: 1000px) {
+  .holon-setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 760px) {
+  .holon-card:is(.surface, .outline, .raised) {
+    padding: 22px;
+  }
+  .holon-app-shell {
+    --header-height: 60px;
+  }
+  .holon-app-header {
+    padding-inline: 12px 16px;
+  }
+  .holon-app-identity {
+    overflow: hidden;
+  }
+  .holon-app-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .holon-app-shell h1 {
+    font-size: 1.5rem;
+  }
+  .holon-app-shell .holon-page-heading {
+    margin-bottom: 26px;
+  }
+  .holon-app-shell .holon-app-main {
+    padding: 28px 20px 48px;
+  }
+  .holon-app-shell .holon-app-main.with-sidebar {
+    display: block;
+    padding: 0;
+  }
+  .holon-app-main.with-sidebar > .holon-app-content {
+    padding: 24px 16px 48px;
+  }
+  .holon-app-shell:not(.holon-resizable-shell) .holon-app-sidebar {
+    z-index: 4;
+    min-height: 0;
+    padding: 0 12px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--paper);
+  }
+  .holon-app-shell:not(.holon-resizable-shell) .holon-sidebar-navigation {
+    display: flex;
+  }
+  .holon-app-shell:not(.holon-resizable-shell) .holon-sidebar-navigation a {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 600px) {
+  .client-tabs:not(.holon-page-tabs, .client-tabs .client-tabs) {
+    padding: 16px;
+  }
+  :is(.client-tabs, [data-slot="tabs"]) [role="tab"] {
+    padding-inline: 12px;
+  }
+  /* Phones zoom into a field whose text is smaller than this */
+  .holon-input-compact,
+  .search-field-compact input {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .holon-panel-header {
+    flex-wrap: wrap;
+  }
+  .holon-data-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .holon-data-content {
+    min-width: min(12ch, 100%);
+  }
+  .holon-profile-label {
+    max-width: 80px;
+  }
+}
+
+/* With reduced motion, parts still change state; they just don't travel
+   there. */
+@media (prefers-reduced-motion: reduce) {
+  .holon-button,
+  .holon-input,
+  .holon-appearance,
+  .holon-appearance::before,
+  .holon-bar-toggle .holon-icon,
+  .holon-bar-panel,
+  .holon-bar:has(> * > [aria-expanded="true"]) > .holon-bar-panel,
+  .holon-bar-link,
+  .holon-card-grid,
+  .holon-choice-card,
+  .holon-disclosure > summary::before,
+  .holon-sidebar-popover,
+  [data-slot="switch-thumb"],
+  .client-tab-indicator,
+  [data-slot="tabs-indicator"],
+  [data-slot="segmented-control-indicator"],
+  [data-slot="autocomplete-content"],
+  [data-slot="menu-content"] {
+    transition: none;
+  }
+  .holon-spinner,
+  .holon-dialog.holon-sheet,
+  .holon-sheet-layer::backdrop {
+    animation: none;
+  }
+  ::view-transition-group(holon-search),
+  ::view-transition-old(holon-search),
+  ::view-transition-new(holon-search) {
+    animation-duration: 0s;
+  }
+}

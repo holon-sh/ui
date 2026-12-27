@@ -1,0 +1,431 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.library {
+  --bar-top: 20px;
+  color: var(--ink);
+  font: var(--type-detail);
+
+  .skip-link {
+    position: fixed;
+    z-index: 40;
+    top: -80px;
+    left: 24px;
+    padding: 10px 20px;
+    border-radius: var(--radius-control);
+    background: var(--ink);
+    color: var(--on-ink);
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  /* Content passes under the bar and fades out */
+  .library-shade {
+    position: fixed;
+    z-index: 20;
+    inset: 0 0 auto;
+    height: 160px;
+    background: linear-gradient(
+      var(--paper) 50%,
+      color-mix(in srgb, var(--paper) 0%, transparent)
+    );
+    pointer-events: none;
+  }
+  .library-bar {
+    position: fixed;
+    z-index: 30;
+    inset: var(--bar-top) 0 auto;
+    display: flex;
+    justify-content: center;
+    padding: 0 60px;
+    pointer-events: none;
+  }
+  .library-bar > * {
+    pointer-events: auto;
+  }
+  .library-bar > .holon-appearance {
+    position: absolute;
+    top: 6px;
+    right: 20px;
+  }
+
+  main {
+    width: min(1120px, 100% - 48px);
+    margin: 0 auto;
+  }
+  .library-intro {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: min(820px, 100svh);
+    padding-top: 40px;
+  }
+  .library-intro > * {
+    grid-area: 1 / 1;
+  }
+  .library-intro canvas {
+    width: min(620px, 100%);
+    aspect-ratio: 1;
+  }
+  .library-intro h1 {
+    margin: 0;
+    font: var(--type-display);
+    letter-spacing: -0.04em;
+  }
+  .library-section {
+    padding-bottom: 120px;
+  }
+  .library-section > h2 {
+    margin: 0 0 32px;
+    font: var(--type-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.03em;
+  }
+  .library-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    width: min(1120px, 100% - 48px);
+    margin: 0 auto;
+    padding: 0 0 40px;
+    color: var(--muted);
+    font: var(--type-small);
+  }
+  .library-footer .wordmark {
+    margin-right: auto;
+    color: var(--ink);
+  }
+  .library-footer a {
+    text-decoration: none;
+  }
+  .library-footer a:hover {
+    color: var(--ink);
+  }
+
+  /* Specimens */
+
+  .specimen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .tall {
+    grid-row: span 2;
+  }
+  .specimen {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .specimen > h3 {
+    margin: 0;
+    color: var(--muted);
+    font: var(--type-small);
+  }
+  .small-copy {
+    margin: 0;
+    color: var(--muted);
+  }
+  .holon-dialog-body .small-copy {
+    margin: 8px 0 16px;
+  }
+  code {
+    font: var(--type-small);
+  }
+
+  /* Foundations */
+
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .palette-color {
+    display: grid;
+    gap: 2px;
+  }
+  .palette-swatch {
+    height: 160px;
+    margin-bottom: 10px;
+    border-radius: var(--radius-card);
+    box-shadow:
+      inset 0 0 0 1px var(--line-soft),
+      var(--shadow-soft);
+  }
+  .palette-color strong {
+    font-weight: 500;
+  }
+  .palette-color code {
+    color: var(--muted);
+  }
+  .role-list,
+  .icon-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .role-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .role-swatch {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .type-specimen p {
+    margin: 0;
+  }
+  .type-voice {
+    font: 400 clamp(2rem, 4vw, 3.25rem) / 1.15 var(--font-heading);
+    letter-spacing: -0.03em;
+  }
+  .type-alphabet {
+    margin-top: auto;
+    color: var(--muted);
+    font: 400 1rem/1.6 var(--font-heading);
+  }
+  .mono .type-voice {
+    font: 400 clamp(1.5rem, 3vw, 2.25rem) / 1.3 var(--font-ui);
+    letter-spacing: -0.04em;
+  }
+  .mono .type-alphabet {
+    font: 400 0.8125rem/1.8 var(--font-ui);
+  }
+  .type-scale {
+    margin: 0;
+  }
+  .type-scale > div {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 20px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .type-scale > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .type-scale dt {
+    color: var(--muted);
+  }
+  .type-scale dd {
+    margin: 0;
+  }
+  .mark-stage {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    min-height: 200px;
+  }
+  .logotype .holon-mark {
+    height: 34px;
+  }
+  .logomark .holon-mark {
+    height: 92px;
+  }
+  .materials {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .materials .holon-card {
+    min-height: 168px;
+  }
+  .materials strong {
+    font: var(--type-heading);
+  }
+  .materials p {
+    margin: 8px 0 0;
+    color: var(--muted);
+  }
+  .icon-list {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 24px 12px;
+  }
+  .icon-list li {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+  }
+  .icon-list code {
+    color: var(--muted);
+  }
+
+  /* Components */
+
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 10px;
+  }
+  .bar-specimen {
+    position: relative;
+    min-height: 220px;
+  }
+  .bar-specimen .holon-bar {
+    align-self: center;
+  }
+  .bar-specimen .holon-appearance {
+    position: absolute;
+    top: 70px;
+    right: 28px;
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .form-actions span {
+    color: var(--muted);
+  }
+  .switch-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    cursor: pointer;
+  }
+  .notice-example {
+    margin: 0;
+  }
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* Patterns */
+
+  .application-pattern {
+    --app-height: 660px;
+    margin-bottom: 20px;
+    overflow: clip;
+    border-radius: var(--radius-panel);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      var(--shadow-soft);
+  }
+  .application-pattern .holon-app-shell {
+    background: none;
+  }
+  .application-pattern :is(.holon-app-header, .holon-app-sidebar) {
+    position: relative;
+    top: 0;
+    background: none;
+  }
+  .app-environment {
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .reading {
+    display: grid;
+    align-items: center;
+    padding: 40px;
+  }
+  .reading p {
+    margin: 0;
+    font: var(--type-reading);
+  }
+  .reading p::first-letter {
+    float: left;
+    margin: 0.09em 0.07em 0 0;
+    font-size: 2.9em;
+    line-height: 0.89;
+  }
+
+  #build .holon-code-block {
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 900px) {
+  .library {
+    :is(.specimen-grid, .materials) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tall {
+      grid-row: auto;
+    }
+    .palette {
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    }
+    .palette-swatch {
+      height: 110px;
+    }
+  }
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 90px;
+  }
+  .library {
+    --bar-top: 16px;
+    main,
+    .library-footer {
+      width: calc(100% - 32px);
+    }
+    .library-bar {
+      justify-content: flex-start;
+      padding: 0 52px 0 16px;
+    }
+    .library-bar > .holon-appearance {
+      right: 16px;
+    }
+    .library-shade {
+      height: 120px;
+    }
+    .library-intro {
+      min-height: 520px;
+    }
+    .library-section {
+      padding-bottom: 80px;
+    }
+    .type-scale > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+    .role-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .reading {
+      padding: 28px 24px;
+    }
+    .switch-label {
+      margin-left: 0;
+    }
+    .bar-specimen .holon-appearance {
+      top: auto;
+      bottom: 22px;
+    }
+    .app-environment,
+    .application-pattern .holon-profile-label {
+      display: none;
+    }
+  }
+}

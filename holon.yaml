@@ -1,0 +1,5 @@
+origin: https://holonlabs.ai
+apps:
+  - name: brand
+    path: .
+    mount: /style
