@@ -45,7 +45,24 @@ test("a spring settles on its target, and one stopped or moved carries on", asyn
     [400, 40],
   ]) {
     let shown = 0;
-    const spring = createSpring(0, tuning, (value) => (shown = value));
+    const paint = (value) => (shown = value);
+    // Given a farther target while it moves, it keeps its speed and gains on
+    // one that wasn't
+    const steady = createSpring(0, tuning, paint);
+    steady.to(1);
+    run(6);
+    const reached = shown;
+    steady.stop();
+    const moved = createSpring(0, tuning, paint);
+    moved.to(1);
+    run(5);
+    moved.to(1.1);
+    run(1);
+    assert.ok(shown > reached);
+    run(600);
+    assert.equal(shown, 1.1);
+
+    const spring = createSpring(0, tuning, paint);
     spring.to(1);
     run(5);
     assert.ok(shown > 0 && shown < 1.5);

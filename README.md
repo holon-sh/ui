@@ -126,7 +126,8 @@ pnpm test:browser
 go test ./...
 ```
 
-A push to `main` runs them and then deploys the style guide.
+A push to `main` runs them and then deploys the style guide. To publish to npm too,
+run the UI workflow on `main` by hand.
 
 ## License
 
