@@ -49,6 +49,13 @@ test("a spring settles on its target, and one stopped or moved carries on", asyn
     spring.to(1);
     run(5);
     assert.ok(shown > 0 && shown < 1.5);
+    // Given a new target mid-motion, it keeps its place and its speed
+    const moving = spring.value;
+    spring.to(1.5);
+    assert.ok(Math.abs(spring.value - moving) < 1e-9);
+    assert.equal(frames.length, 1);
+    run(1);
+    assert.ok(shown > moving);
     const before = shown;
     spring.stop();
     assert.equal(frames.length, 0);
