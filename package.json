@@ -96,7 +96,7 @@
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/react": "0.1.0-beta.26",
     "highlight.js": "11.13.0",
-    "holon-sh": "0.0.1-dev.194",
+    "holon-sh": "0.0.1-dev.211",
     "prettier": "3.10.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
