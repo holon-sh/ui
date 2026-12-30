@@ -54,8 +54,8 @@ jobs:
           persist-credentials: false
       - name: Assign a deployment version
         run: |
-          sed -i "s/\"version\": .*/\"version\": \"0.0.$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT\",/" server.json
-          git update-index --skip-worktree server.json
+          sed -i "s/version: .*/version: \"0.0.$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT\",/" server.ts
+          git update-index --skip-worktree server.ts
       - name: Deploy production
         run: npx holon-types deploy
   # Runs only when someone starts this workflow on main. npm trusts the workflow by its file's name, so there's no token to store
