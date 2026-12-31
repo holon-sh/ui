@@ -89,7 +89,7 @@
     "node": ">=22.20"
   },
   "dependencies": {
-    "holon-sh": "0.0.1-dev.211"
+    "holon-sh": "0.0.1-dev.212"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
