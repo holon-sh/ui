@@ -129,7 +129,7 @@ export function Components() {
   return (
     <>
       <div className="specimen-grid">
-        <Specimen title="Bar" wide className="bar-specimen">
+        <Specimen title="Bar" className="wide bar-specimen">
           <BarExample />
           <AppearanceToggle />
         </Specimen>
