@@ -15,4 +15,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: holon-sh/cli/preview@main
+      - uses: holon-sh/cli/preview@v0.0.1-dev.169

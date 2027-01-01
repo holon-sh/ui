@@ -57,7 +57,7 @@ jobs:
           sed -i "s/version: .*/version: \"0.0.$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT\",/" server.ts
           git update-index --skip-worktree server.ts
       - name: Deploy production
-        run: npx holon-types deploy
+        run: npx --yes holon-types@0.0.1-dev.169 deploy
   # Runs only when someone starts this workflow on main. npm trusts the workflow by its file's name, so there's no token to store
   publish:
     name: Publish to npm
