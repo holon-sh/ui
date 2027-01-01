@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       holon-sh:
-        specifier: 0.0.1-dev.217
-        version: 0.0.1-dev.217(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/server@2.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
+        specifier: 0.0.1-dev.218
+        version: 0.0.1-dev.218(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/server@2.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)(zod@4.6.7)
     devDependencies:
       '@playwright/test':
         specifier: 1.66.1
@@ -444,8 +444,8 @@ packages:
     resolution: {integrity: sha512-eyn4tCkC3kKevzvqd8cCxa2q32BRvWj9unB3+4X+2O1JYYuet+bOcKi5eSmnj/T4efffovvinVoYZa0qO/PgQw==}
     engines: {node: '>=20.0.0'}
 
-  holon-sh@0.0.1-dev.217:
-    resolution: {integrity: sha512-uNXqTdwCxDrt7JlOQKNZNtLniXVU0DXxdsxJaCMAOp6VILEuiHUUMZR1pNAW5n7ujSHq4vCd5PzWFTjO6Yh+bw==}
+  holon-sh@0.0.1-dev.218:
+    resolution: {integrity: sha512-A1JjuQf8FM6OYba6T7fAcdoZC5UWDdwOXhlTFu370d37AWfazK7tL1NjFmYdDw2XSRuL/n5dJ4jN7y7P8Up3yg==}
     engines: {node: '>=22.19'}
     hasBin: true
     peerDependencies:
@@ -947,7 +947,7 @@ snapshots:
 
   highlight.js@11.13.0: {}
 
-  holon-sh@0.0.1-dev.217(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/server@2.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)(zod@4.6.7):
+  holon-sh@0.0.1-dev.218(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/server@2.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)(zod@4.6.7):
     dependencies:
       '@modelcontextprotocol/client': 2.6.0
       '@modelcontextprotocol/ext-apps': 2.2.0(@modelcontextprotocol/client@2.6.0)(@modelcontextprotocol/core@2.6.0)(@modelcontextprotocol/server@2.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)

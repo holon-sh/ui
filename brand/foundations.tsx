@@ -77,7 +77,7 @@ export function Foundations() {
             Xx Yy Zz 0123456789
           </p>
         </Specimen>
-        <Specimen title="Type scale" wide>
+        <Specimen title="Type scale" className="wide">
           <dl className="type-scale">
             {scale.map(([name, sample]) => (
               <div key={name}>
@@ -113,7 +113,7 @@ export function Foundations() {
             <p>A boundary, with nothing behind it.</p>
           </Card>
         </div>
-        <Specimen title="Icons" wide>
+        <Specimen title="Icons" className="wide">
           <ul className="icon-list">
             {Object.keys(icons).map((name) => (
               <li key={name}>

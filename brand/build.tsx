@@ -5,7 +5,13 @@ import {
   TabsPanel,
   TabsTab,
 } from "@ui-sdk/react/tabs";
-import { Code } from "./code";
+import { CodeBlock } from "@holon-sh/ui/react";
+import hljs from "highlight.js/lib/core";
+import typescript from "highlight.js/lib/languages/typescript";
+import xml from "highlight.js/lib/languages/xml";
+
+hljs.registerLanguage("tsx", typescript);
+hljs.registerLanguage("xml", xml);
 
 const examples = {
   React: `import "@holon-sh/ui/styles.css";
@@ -50,7 +56,13 @@ export function Build() {
       </TabsList>
       {Object.entries(examples).map(([name, value]) => (
         <TabsPanel key={name} value={name}>
-          <Code value={value} />
+          <CodeBlock value={value}>
+            <span
+              dangerouslySetInnerHTML={{
+                __html: hljs.highlight(value, { language: "tsx" }).value,
+              }}
+            />
+          </CodeBlock>
         </TabsPanel>
       ))}
     </Tabs>

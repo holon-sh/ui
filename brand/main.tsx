@@ -10,7 +10,6 @@ import { Components } from "./components";
 import { Foundations } from "./foundations";
 import { Patterns } from "./patterns";
 import { drawSand } from "./sand";
-import { Section } from "./specimen";
 import "./styles.css";
 
 const sections = [
@@ -66,9 +65,15 @@ function App() {
           <h1>Style Guide</h1>
         </section>
         {sections.map(([id, title, Content]) => (
-          <Section id={id} title={title} key={id}>
+          <section
+            key={id}
+            id={id}
+            className="library-section"
+            aria-labelledby={`${id}-title`}
+          >
+            <h2 id={`${id}-title`}>{title}</h2>
             <Content />
-          </Section>
+          </section>
         ))}
       </main>
       <footer className="library-footer">
