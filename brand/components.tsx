@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { mountBar } from "@holon-sh/ui/bar";
+import { mountBar } from "@holon-sh/design/bar";
 import {
   AppearancePicker,
   AppearanceToggle,
@@ -25,7 +25,7 @@ import {
   Spinner,
   Status,
   Textarea,
-} from "@holon-sh/ui/react";
+} from "@holon-sh/design/react";
 import {
   Menu,
   MenuContent,

@@ -109,7 +109,7 @@ test("copying code copies it as written", async ({ page, context }) => {
   await page.getByRole("button", { name: "Copy code" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
-    /^import "@holon-sh\/ui\/styles\.css";\n.*<\/Card>$/s,
+    /^import "@holon-sh\/design\/styles\.css";\n.*<\/Card>$/s,
   );
 });
 

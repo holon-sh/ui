@@ -1,4 +1,4 @@
-# Holon UI
+# Holon Design
 
 The brand is what `assets/styles.css` defines: grey paper, Libre Caslon Text for
 headings and the reading voice, Roboto Mono for everything else, the drawn Holon

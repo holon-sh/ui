@@ -1,4 +1,4 @@
-import { marks } from "@holon-sh/ui";
+import { marks } from "@holon-sh/design";
 
 /**
  * Draws the logomark in sand, as on the landing: grains lie thick along its

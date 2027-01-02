@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Card } from "@holon-sh/ui/react";
+import { Card } from "@holon-sh/design/react";
 
 export function Specimen({
   title,

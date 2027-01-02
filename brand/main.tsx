@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "@holon-sh/ui/styles.css";
-import { mountBar } from "@holon-sh/ui/bar";
-import { setupCodeBlocks } from "@holon-sh/ui/code";
-import { AppearanceToggle, Bar, Wordmark } from "@holon-sh/ui/react";
-import { addPress } from "@holon-sh/ui/springs";
+import "@holon-sh/design/styles.css";
+import { mountBar } from "@holon-sh/design/bar";
+import { setupCodeBlocks } from "@holon-sh/design/code";
+import { AppearanceToggle, Bar, Wordmark } from "@holon-sh/design/react";
+import { addPress } from "@holon-sh/design/springs";
 import { Build } from "./build";
 import { Components } from "./components";
 import { Foundations } from "./foundations";

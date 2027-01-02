@@ -14,8 +14,8 @@ import {
   SettingRow,
   Status,
   Wordmark,
-} from "@holon-sh/ui/react";
-import { ResizableAppShell } from "@holon-sh/ui/panels";
+} from "@holon-sh/design/react";
+import { ResizableAppShell } from "@holon-sh/design/panels";
 import {
   Menu,
   MenuContent,

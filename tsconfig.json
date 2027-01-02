@@ -12,9 +12,9 @@
     "noEmit": true,
     "types": ["vite/client"],
     "paths": {
-      "@holon-sh/ui": ["./src/index.ts"],
-      "@holon-sh/ui/styles.css": ["./assets/styles.css"],
-      "@holon-sh/ui/*": ["./src/*"]
+      "@holon-sh/design": ["./src/index.ts"],
+      "@holon-sh/design/styles.css": ["./assets/styles.css"],
+      "@holon-sh/design/*": ["./src/*"]
     }
   },
   "include": ["src", "brand", "tests", "*.ts"]

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { marks } from "@holon-sh/ui";
-import { Button, Card, Mark, element, html } from "@holon-sh/ui/html";
+import { marks } from "@holon-sh/design";
+import { Button, Card, Mark, element, html } from "@holon-sh/design/html";
 
 test("markup escapes values and keeps markup", () => {
   assert.equal(
@@ -34,7 +34,7 @@ test("a spring settles on its target, and one stopped or moved carries on", asyn
     cancelAnimationFrame: () => (frames.length = 0),
   });
   performance.now = () => now;
-  const { createSpring } = await import("@holon-sh/ui/springs");
+  const { createSpring } = await import("@holon-sh/design/springs");
   const run = (count) => {
     while (count-- && frames.length) frames.shift()((now += 1000 / 60));
   };

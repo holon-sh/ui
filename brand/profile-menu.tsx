@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Avatar, Button, Icon } from "@holon-sh/ui/react";
+import { Avatar, Button, Icon } from "@holon-sh/design/react";
 import {
   Menu,
   MenuContent,

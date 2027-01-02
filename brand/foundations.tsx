@@ -1,5 +1,5 @@
-import { icons, type IconName } from "@holon-sh/ui";
-import { Card, Icon, Mark } from "@holon-sh/ui/react";
+import { icons, type IconName } from "@holon-sh/design";
+import { Card, Icon, Mark } from "@holon-sh/design/react";
 import { Specimen } from "./specimen";
 
 const palette = [
