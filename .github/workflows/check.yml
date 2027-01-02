@@ -79,4 +79,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: npm version "0.1.$GITHUB_RUN_NUMBER" --no-git-tag-version
+      - run: npm pkg delete dependencies
       - run: npm publish --access public
