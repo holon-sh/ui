@@ -5,7 +5,7 @@ import {
   TabsPanel,
   TabsTab,
 } from "@ui-sdk/react/tabs";
-import { CodeBlock } from "@holon-sh/ui/react";
+import { CodeBlock } from "@holon-sh/design/react";
 import hljs from "highlight.js/lib/core";
 import typescript from "highlight.js/lib/languages/typescript";
 import xml from "highlight.js/lib/languages/xml";
@@ -14,8 +14,8 @@ hljs.registerLanguage("tsx", typescript);
 hljs.registerLanguage("xml", xml);
 
 const examples = {
-  React: `import "@holon-sh/ui/styles.css";
-import { Card, PanelHeader, DataList, DataRow, Status } from "@holon-sh/ui/react";
+  React: `import "@holon-sh/design/styles.css";
+import { Card, PanelHeader, DataList, DataRow, Status } from "@holon-sh/design/react";
 
 <Card variant="raised">
   <PanelHeader title="Applications" />
@@ -23,7 +23,7 @@ import { Card, PanelHeader, DataList, DataRow, Status } from "@holon-sh/ui/react
     <DataRow title="website" meta={<Status tone="ready">Ready</Status>} />
   </DataList>
 </Card>`,
-  HTML: `import { Card, PanelHeader, DataList, DataRow, html } from "@holon-sh/ui/html";
+  HTML: `import { Card, PanelHeader, DataList, DataRow, html } from "@holon-sh/design/html";
 
 Card({
   variant: "raised",
@@ -32,8 +32,8 @@ Card({
     \${DataList({ children: DataRow({ title: "website", meta: "Ready" }) })}
   \`,
 });`,
-  Bar: `import { mountBar } from "@holon-sh/ui/bar";
-import { Bar } from "@holon-sh/ui/html";
+  Bar: `import { mountBar } from "@holon-sh/design/bar";
+import { Bar } from "@holon-sh/design/html";
 
 const items = [
   { label: "About", href: "/about" },

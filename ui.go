@@ -1,4 +1,4 @@
-// Package ui holds Holon UI's styles and appearance script, for pages that a Go
+// Package ui holds Holon Design's styles and appearance script, for pages that a Go
 // server renders.
 package ui
 
